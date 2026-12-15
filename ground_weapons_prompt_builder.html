@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지상군 무기체계 프롬프트 빌더</title><style>body{margin:0;padding:20px;background:#101611}</style></head><body><div id="gwp-app" data-app-block-stream-enter="">
+<style id="gwp-style">
+#gwp-app{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:#101611;color:#e8ede7;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.5;max-width:1200px;margin:auto;color-scheme:dark}
+#gwp-app *{box-sizing:border-box}#gwp-app button,#gwp-app input,#gwp-app select,#gwp-app textarea{font:inherit}#gwp-app button{cursor:pointer;transition:background .15s,border-color .15s}
+.gwp-head{padding:22px 24px;background:#1a241c;border-bottom:1px solid #364438;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.gwp-head small{font-size:10px;letter-spacing:2px;color:#9db58f}.gwp-head h1{font-size:23px;margin:5px 0 3px;color:#f6f8f4;letter-spacing:-.5px}.gwp-head p{margin:0;color:#aab8a7;font-size:12px}.gwp-export{border:1px solid #63755b;color:#dcebd6;background:#263329;border-radius:7px;padding:9px 13px}
+.gwp-nav{display:flex;gap:6px;padding:12px 18px;overflow:auto;border-bottom:1px solid #354036;background:#151d17}.gwp-tab{white-space:nowrap;border:1px solid transparent;background:transparent;color:#b0bcb0;border-radius:7px;padding:9px 13px;font-size:12px!important}.gwp-tab.active{background:#2d4030;color:#d9efc6;border-color:#68815d;font-weight:700}
+.gwp-work{display:grid;grid-template-columns:1.13fr .87fr;gap:0}.gwp-left,.gwp-right{padding:20px}.gwp-left{border-right:1px solid #354036}.gwp-right{background:#141c16}
+.gwp-heading{font-size:16px;font-weight:700;color:#eff4eb;margin:0 0 5px}.gwp-structure{font-size:12px;color:#9bb394;line-height:1.8;margin:0 0 15px}.gwp-toolbar{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}.gwp-input,.gwp-select,.gwp-area{width:100%;background:#0d130f;border:1px solid #3b493d;color:#edf1ea;border-radius:7px;padding:10px;outline:none}.gwp-input:focus,.gwp-select:focus,.gwp-area:focus{border-color:#98bd7d}.gwp-toolbar .gwp-input{flex:1;min-width:130px}.gwp-toolbar .gwp-select{width:auto}.gwp-field{border:1px solid #304034;border-radius:8px;background:#1a241c;padding:12px;margin:10px 0}.gwp-label{font-weight:650;color:#d2decd;display:block;margin-bottom:8px}.gwp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}.gwp-chip{border:1px solid #46564a;color:#b9c9b5;background:#202b22;border-radius:5px;padding:5px 8px;font-size:12px!important;text-align:left}.gwp-chip:hover{border-color:#8da77e}.gwp-chip.selected{background:#b1cd98;color:#14220f;border-color:#b1cd98;font-weight:650}.gwp-field input{font-size:12px!important;padding:8px}.gwp-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.gwp-count{color:#b4d09e;font-size:12px}.gwp-secondary{border:1px solid #48594b;background:#263329;color:#d7e1d2;border-radius:7px;padding:9px 12px}.gwp-primary{background:#b1cd98;border:1px solid #b1cd98;color:#14220f;font-weight:700;border-radius:7px;padding:10px 14px}.gwp-primary:hover{background:#c9e2b2}.gwp-area{resize:vertical;min-height:100px}.gwp-output{min-height:390px;line-height:1.8;font-size:13px!important;margin-top:10px}.gwp-extra{margin:12px 0}.gwp-hint{font-size:11px;color:#9da99b;line-height:1.7}.gwp-status{color:#b9d9a4;font-size:12px;min-height:20px;margin:9px 0}.gwp-divider{border:0;border-top:1px solid #364438;margin:18px 0}.gwp-footer{padding:13px 20px;border-top:1px solid #354036;color:#98a597;font-size:11px}.gwp-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.gwp-example{display:flex;gap:7px;margin:10px 0 17px}.gwp-example select{flex:1;min-width:0}.gwp-example button{white-space:nowrap}.gwp-output:focus{border-color:#98bd7d}
+@media(max-width:650px){.gwp-work{grid-template-columns:1fr}.gwp-left{border-right:0;border-bottom:1px solid #354036}.gwp-head{padding:18px}.gwp-left,.gwp-right{padding:16px}.gwp-output{min-height:270px}}
+</style>
+<header class="gwp-head" data-app-block-stream-enter=""><div><small>GROUND SYSTEMS / IMAGE PROMPT</small><h1 data-app-block-stream-enter="">지상군 무기체계 프롬프트 빌더</h1><p data-app-block-stream-enter="">5가지 구조 · 100개 한영 키워드 · 10개 예시</p></div><button class="gwp-export" data-action="export" data-app-block-stream-enter="">↓ HTML 저장</button></header>
+<nav class="gwp-nav" id="gwp-tabs" aria-label="프롬프트 구조" data-app-block-stream-enter=""></nav>
+<div class="gwp-work" data-app-block-stream-enter="">
+<section class="gwp-left">
+<h2 class="gwp-heading" id="gwp-title"></h2><p class="gwp-structure" id="gwp-structure"></p>
+<div class="gwp-toolbar"><input class="gwp-input" id="gwp-search" placeholder="키워드 검색 (한글 / English)" aria-label="키워드 검색" data-app-block-stream-enter=""><select class="gwp-select" id="gwp-lang" aria-label="출력 언어" data-app-block-stream-enter=""><option value="ko">한글</option><option value="en">English</option><option value="both">한영 병기</option></select></div>
+<div class="gwp-row" data-app-block-stream-enter=""><span class="gwp-count" id="gwp-count"></span><button class="gwp-secondary" data-action="reset" data-app-block-stream-enter="">초기화</button></div>
+<div id="gwp-fields" data-app-block-stream-enter=""></div>
+<div class="gwp-extra" data-app-block-stream-enter=""><label class="gwp-label" for="gwp-extra">추가 요청사항</label><textarea class="gwp-area" id="gwp-extra" placeholder="직접 입력할 세부 조건, 화면 비율, 기타 요청사항" data-app-block-stream-enter=""></textarea></div>
+</section>
+<section class="gwp-right" data-app-block-stream-enter=""><h2 class="gwp-heading">프롬프트 미리보기</h2><p class="gwp-hint" data-app-block-stream-enter="">키워드를 선택하면 자동으로 구성됩니다. 결과를 직접 수정할 수도 있습니다.</p>
+<label class="gwp-label" for="gwp-example" data-app-block-stream-enter="">예시 프롬프트</label><div class="gwp-example" data-app-block-stream-enter=""><select class="gwp-select" id="gwp-example" aria-label="예시 프롬프트"></select><button class="gwp-secondary" data-action="example" data-app-block-stream-enter="">불러오기</button></div>
+<div class="gwp-row" data-app-block-stream-enter=""><label class="gwp-label" for="gwp-output">최종 프롬프트</label><span id="gwp-length" class="gwp-count" data-app-block-stream-enter=""></span></div>
+<textarea class="gwp-area gwp-output" id="gwp-output" aria-label="최종 프롬프트" spellcheck="false" data-app-block-stream-enter=""></textarea>
+<div class="gwp-status" id="gwp-status" role="status" data-app-block-stream-enter=""></div>
+<div class="gwp-actions" data-app-block-stream-enter=""><button class="gwp-primary" data-action="copy">프롬프트 복사</button><button class="gwp-secondary" data-action="txt">TXT 저장</button></div>
+<button class="gwp-secondary" data-action="chatgpt" style="width:100%;margin-top:8px" data-app-block-stream-enter="">ChatGPT에서 사용 ↗</button>
+<hr class="gwp-divider" data-app-block-stream-enter=""><p class="gwp-hint" data-app-block-stream-enter="">참조 기반형을 사용할 때에는 원본 이미지도 ChatGPT에 함께 첨부하세요. 생성 이미지는 실제 장비의 기술적 정확성을 보장하지 않습니다.</p>
+</section></div>
+<footer class="gwp-footer" data-app-block-stream-enter="">Source: ground_weapons_prompts.md · 외부 API 키 불필요 · 키워드 복수 선택 지원</footer>
+</div><script id="gwp-code">
+(function(){
+const root=document.getElementById('gwp-app');
+if(!root)return;
+const sourceMarkup=root.outerHTML;
+const scriptSource=document.getElementById('gwp-code')?.textContent||'';
+const make=(name,en,fields,raw,examples)=>({name,en,fields,keywords:raw.trim().split('\n').map((s,i)=>{const [field,ko,en]=s.split('|');return {i,field,ko,en}}),examples});
+const data=[
+make('요소 지정형','Structured Prompting',['대상','배경','행동','스타일','카메라','조명','제약 조건'],`
+대상|주력전차|Main Battle Tank
+대상|자주포|Self-propelled Howitzer
+대상|보병전투장갑차|Infantry Fighting Vehicle
+대상|무인 지상차량|Unmanned Ground Vehicle
+대상|다연장로켓 체계|Multiple Launch Rocket System
+배경|도시 전장|Urban Battlefield
+배경|사막 지형|Desert Terrain
+배경|산악 지형|Mountainous Terrain
+배경|설원|Snow-covered Field
+행동|포탑 회전|Turret Rotation
+행동|고속 기동|High-speed Maneuver
+행동|포탄 발사|Cannon Firing
+스타일|극사실주의|Hyperrealistic
+스타일|영화적 연출|Cinematic
+스타일|군사 다큐멘터리|Military Documentary
+카메라|낮은 시점|Low-angle Shot
+카메라|광각 촬영|Wide-angle Shot
+카메라|항공 촬영|Aerial View
+조명|극적인 역광|Dramatic Backlighting
+조명|자연광|Natural Lighting`,[
+['주력전차','대상: K2 흑표 전차\n배경: 연기와 먼지가 가득한 전장\n행동: 진흙 지형을 돌파하며 전진\n스타일: 극사실주의, 전쟁 영화 스타일\n카메라: 정면 45도, 로우 앵글\n조명: 어두운 하늘과 폭발로 인한 역광\n제약 조건: 16:9, 고해상도, 텍스트와 화살표 제외'],
+['자주포','대상: K9 자주포\n배경: 넓은 산악 지형\n행동: 포탄을 발사하는 순간\n스타일: 군사 다큐멘터리\n카메라: 측면 와이드 앵글\n조명: 일몰과 포구 화염\n제약 조건: 16:9, 정교한 금속 질감, 텍스트 제외']]),
+make('역할 부여형','Role Prompting',['역할','목표','대상','세부 요구사항','출력 조건'],`
+역할|방산 콘셉트 디자이너|Defense Concept Designer
+역할|군사 전문 사진작가|Military Photographer
+역할|산업 디자이너|Industrial Designer
+역할|군사 영화 감독|Military Film Director
+역할|3D 모델링 전문가|3D Modeling Specialist
+역할|시각효과 전문가|VFX Artist
+역할|군사 일러스트레이터|Military Illustrator
+역할|방산 홍보 디자이너|Defense Marketing Designer
+역할|게임 콘셉트 아티스트|Game Concept Artist
+역할|스토리보드 작가|Storyboard Artist
+목표|제품 홍보|Product Promotion
+목표|미래 무기체계 시각화|Future Weapon Visualization
+목표|전시회 홍보|Exhibition Promotion
+목표|교육용 시각자료|Educational Visualization
+목표|기술 콘셉트 표현|Technical Concept Visualization
+출력 조건|제품 렌더링|Product Rendering
+출력 조건|콘셉트 아트|Concept Art
+출력 조건|영화 포스터|Movie Poster
+출력 조건|기술 일러스트|Technical Illustration
+출력 조건|실사형 이미지|Photorealistic Image`,[
+['미래형 무인전투차량','당신은 방산기업의 미래 무기체계 콘셉트 디자이너입니다. 2035년형 가상의 무인전투차량을 시각화해주세요. 미래형 장갑 외관, 감시 센서, 통신 장비, 무한궤도 차체와 미래 도시 전장 배경을 표현하고 실사 기반 콘셉트 아트, 16:9 비율로 생성해주세요.'],
+['다연장로켓 체계','당신은 20년 경력의 군사 전문 사진작가입니다. K239 천무가 넓은 평야에서 로켓을 발사하는 순간을 사실적인 연기와 화염, 웅장한 구도로 표현하고 고해상도 군사 다큐멘터리 사진 스타일로 생성해주세요.']]),
+make('참조 기반형','Reference-based Prompting',['참조 이미지','유지할 요소','변경할 요소','제약 조건'],`
+참조 이미지|원본 이미지|Original Image
+참조 이미지|이전 장면|Previous Scene
+참조 이미지|제품 참조 이미지|Product Reference Image
+참조 이미지|스타일 참조|Style Reference
+유지할 요소|톤앤매너 유지|Consistent Tone and Manner
+유지할 요소|색상 팔레트 유지|Preserve Color Palette
+유지할 요소|장비 외형 유지|Preserve Equipment Appearance
+유지할 요소|금속 질감 유지|Preserve Metallic Texture
+유지할 요소|위장 패턴 유지|Preserve Camouflage Pattern
+유지할 요소|조명 유지|Consistent Lighting
+유지할 요소|배경 유지|Preserve Background
+유지할 요소|비율 유지|Preserve Proportions
+변경할 요소|포탑 방향 변경|Change Turret Orientation
+변경할 요소|카메라 시점 변경|Change Camera Angle
+변경할 요소|장비 교체|Replace Equipment
+변경할 요소|시간대 변경|Change Time of Day
+변경할 요소|기상 환경 변경|Change Weather Conditions
+변경할 요소|후속 장면 생성|Generate Next Scene
+제약 조건|시각적 일관성|Visual Consistency
+제약 조건|원본 디자인 보존|Original Design Preservation`,[
+['전차 포탑 회전','앞서 생성한 전차 이미지를 참조해줘. 전차 외형과 장착 장비, 위장 도색, 금속 질감, 배경과 조명, 극사실주의 영화 스타일을 유지해줘. 차체 방향은 그대로 두고 포탑만 측면으로 회전시켜 자연스러운 움직임을 표현해줘. 화살표, 텍스트, 인위적인 그래픽 효과는 제외해줘.'],
+['전차에서 장갑차로 변경','앞서 생성한 전차 이미지를 참고해 전장의 색감, 금속 질감, 연기와 먼지, 카메라 구도와 화면 비율을 유지해줘. 주력전차를 보병전투장갑차로 변경하고 전장을 통과하는 모습을 같은 영화의 다음 장면처럼 생성해줘.']]),
+make('단계적 구성형','Step-by-Step Prompting',['배경 설정','핵심 대상 배치','주변 요소 구성','시각 효과','최종 스타일'],`
+배경 설정|군사훈련장|Military Training Ground
+배경 설정|폐허가 된 도시|Ruined City
+배경 설정|울창한 산림|Dense Forest
+배경 설정|넓은 평야|Open Plains
+핵심 대상 배치|중앙 배치|Central Composition
+핵심 대상 배치|전경 배치|Foreground Placement
+핵심 대상 배치|대각선 구도|Diagonal Composition
+핵심 대상 배치|원근감 강조|Depth Emphasis
+주변 요소 구성|기갑부대|Armored Unit
+주변 요소 구성|군용 수송차량|Military Transport Vehicle
+주변 요소 구성|정찰 드론|Reconnaissance Drone
+주변 요소 구성|공격 헬리콥터|Attack Helicopter
+시각 효과|폭발 효과|Explosion Effect
+시각 효과|연기와 먼지|Smoke and Dust
+시각 효과|진흙 비산|Mud Splash
+시각 효과|움직임 흐림|Motion Blur
+시각 효과|입체적인 그림자|Realistic Shadows
+최종 스타일|고해상도 렌더링|High-resolution Rendering
+최종 스타일|영화적 색보정|Cinematic Color Grading
+최종 스타일|정교한 디테일|Intricate Details`,[
+['지상군 기갑부대','1. 넓은 평야와 흐린 하늘을 배경으로 설정해줘.\n2. 화면 중앙에 K2 전차를 배치해줘.\n3. 주변에 K21 장갑차와 군용 차량을 배치해줘.\n4. 기동하면서 발생하는 먼지와 흙을 표현해줘.\n5. 웅장한 군사 영화 스타일과 사실적인 질감을 적용해줘. 16:9로 생성해줘.'],
+['지상군 통합 무기체계','1. 넓은 군사훈련장을 배경으로 설정해줘.\n2. 중앙에 주력전차와 무인전투차량을 배치해줘.\n3. 주변에 장갑차와 자주포를 배치해줘.\n4. 상공에 정찰 드론을 표현해줘.\n5. 모든 장비가 자연스럽게 어우러지도록 실사 기반 방산 전시회 홍보 이미지로 생성해줘.']]),
+make('제약 조건형','Constraint-based Prompting',['생성 목표','필수 요소','제외 요소','품질 조건'],`
+필수 요소|사실적인 장갑 표현|Realistic Armor
+필수 요소|정교한 무한궤도|Detailed Tank Tracks
+필수 요소|자연스러운 금속 질감|Realistic Metallic Texture
+필수 요소|실제와 유사한 비율|Realistic Proportions
+필수 요소|장비 전체 노출|Full Equipment Visibility
+필수 요소|자연스러운 위장 도색|Realistic Camouflage
+제외 요소|텍스트 제외|No Text
+제외 요소|화살표 제외|No Arrows
+제외 요소|워터마크 제외|No Watermark
+제외 요소|로고 제외|No Logos
+제외 요소|장비 형태 왜곡 제외|No Equipment Distortion
+제외 요소|중복 장비 제외|No Duplicate Components
+제외 요소|과도한 미래형 디자인 제외|No Excessive Sci-fi Elements
+제외 요소|비현실적인 발광 제외|No Unrealistic Glow
+제외 요소|인명 피해 묘사 제외|No Human Casualties
+품질 조건|초고해상도|Ultra-high Resolution
+품질 조건|선명한 초점|Sharp Focus
+품질 조건|높은 명암 대비|High Contrast
+품질 조건|16:9 화면 비율|16:9 Aspect Ratio
+품질 조건|물리적으로 사실적인 표현|Physically Realistic Rendering`,[
+['방산기업 전차 홍보 이미지','현대적인 주력전차의 제품 홍보 이미지를 생성해줘. 정교한 장갑과 궤도, 깔끔한 사막 배경, 전차 전체가 보이는 구도를 적용해줘. 사람과 인명 피해, 폭발과 화염, 로고, 워터마크, 텍스트, 비현실적인 장비와 과장된 차체는 제외해줘. 극사실주의, 자연광, 고해상도, 16:9 비율로 생성해줘.'],
+['미래형 지상군 로봇','가상의 소형 무인 정찰 로봇 이미지를 생성해줘. 카메라와 감시 센서, 견고한 군용 외관, 산악 지형과 자연스러운 그림자를 포함해줘. 과도한 SF 디자인, 공중에 떠 있는 장비, 문자와 화살표, 비현실적인 발광 효과는 제외해줘. 사실적인 산업 디자인과 금속 질감을 표현해줘.']])
+];
+const fieldEN={'대상':'Subject','배경':'Environment','행동':'Action','스타일':'Style','카메라':'Camera','조명':'Lighting','제약 조건':'Constraints','역할':'Role','목표':'Goal','세부 요구사항':'Requirements','출력 조건':'Output','참조 이미지':'Reference Image','유지할 요소':'Preserve','변경할 요소':'Modify','배경 설정':'Environment','핵심 대상 배치':'Subject Composition','주변 요소 구성':'Surroundings','시각 효과':'Visual Effects','최종 스타일':'Final Style','생성 목표':'Objective','필수 요소':'Required Elements','제외 요소':'Exclusions','품질 조건':'Quality'};
+const $=id=>root.querySelector('#gwp-'+id);
+const states=data.map(()=>({selected:new Set(),custom:{},extra:'',base:'',manual:null}));
+let active=0;
+const s=()=>states[active],d=()=>data[active];
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function lang(){return $('lang').value}
+function word(w){return lang()==='ko'?w.ko:lang()==='en'?w.en:w.ko+' ('+w.en+')'}
+function field(f){return lang()==='en'?fieldEN[f]:lang()==='both'?f+' / '+fieldEN[f]:f}
+function notice(t){$('status').textContent=t}
+function length(){$('length').textContent=$('output').value.length.toLocaleString()+' 자'}
+function generate(){
+ const st=s(), lines=[];
+ if(st.base) lines.push(st.base);
+ d().fields.forEach((f,i)=>{
+  const vals=d().keywords.filter(w=>w.field===f&&st.selected.has(w.i)).map(word);
+  if(st.custom[f]?.trim())vals.push(st.custom[f].trim());
+  if(vals.length)lines.push((active===3?(i+1)+'. ':'')+'['+field(f)+']\n'+vals.join(', '));
+ });
+ if(st.extra.trim())lines.push((lang()==='en'?'[Additional instructions]':'[추가 요청사항]')+'\n'+st.extra.trim());
+ $('output').value=st.manual!==null?st.manual:lines.length?lines.join('\n\n')+'\n\n'+(lang()==='en'?'Generate an image based on these requirements.':'위 조건을 반영하여 지상군 무기체계 이미지를 생성해줘.'):'';
+ $('output').placeholder='키워드를 선택하거나 예시를 불러오세요.';
+ $('count').textContent=st.selected.size+' / 20개 키워드 선택';
+ length();
+}
+function refresh(){s().manual=null;notice('');generate()}
+function renderFields(){
+ const search=$('search').value.toLowerCase().trim();
+ $('fields').replaceChildren();
+ d().fields.forEach(f=>{
+  const box=node('div','gwp-field');
+  box.append(node('label','gwp-label',f));
+  const chips=node('div','gwp-chips');
+  d().keywords.filter(w=>w.field===f&&(!search||(w.ko+' '+w.en+' '+f).toLowerCase().includes(search))).forEach(w=>{
+   const b=node('button','gwp-chip'+(s().selected.has(w.i)?' selected':''),word(w));
+   b.type='button';b.title=w.ko+' / '+w.en;b.setAttribute('aria-pressed',s().selected.has(w.i));
+   b.onclick=()=>{if(s().selected.has(w.i))s().selected.delete(w.i);else s().selected.add(w.i);b.classList.toggle('selected',s().selected.has(w.i));b.setAttribute('aria-pressed',s().selected.has(w.i));refresh()};
+   chips.append(b);
+  });
+  if(chips.childElementCount)box.append(chips);
+  const input=node('input','gwp-input');
+  input.placeholder=f+' 직접 입력';input.value=s().custom[f]||'';input.setAttribute('aria-label',f+' 직접 입력');
+  input.oninput=()=>{s().custom[f]=input.value;refresh()};
+  box.append(input);$('fields').append(box);
+ });
+}
+function switchTo(i){
+ active=i;$('search').value='';$('extra').value=s().extra;
+ $('tabs').replaceChildren();
+ data.forEach((a,j)=>{const b=node('button','gwp-tab'+(j===active?' active':''),a.name);b.setAttribute('aria-pressed',j===active);b.onclick=()=>switchTo(j);$('tabs').append(b)});
+ $('title').textContent=d().name+' · '+d().en;
+ $('structure').textContent=d().fields.join(' → ');
+ $('example').replaceChildren();
+ d().examples.forEach((e,j)=>{const o=node('option','',e[0]);o.value=j;$('example').append(o)});
+ renderFields();generate();notice('');
+}
+async function copy(){
+ const val=$('output').value;
+ if(!val.trim()){notice('먼저 프롬프트를 구성해주세요.');return false}
+ try{await navigator.clipboard.writeText(val);notice('프롬프트를 복사했습니다.');return true}catch(e){
+  $('output').focus();$('output').select();
+  try{if(document.execCommand('copy')){notice('프롬프트를 복사했습니다.');return true}}catch(e){}
+  notice('자동 복사가 제한되었습니다. 선택된 텍스트를 직접 복사하세요.');return false;
+ }
+}
+function save(name,value,mime){
+ try{const url=URL.createObjectURL(new Blob([value],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notice(name+' 다운로드 요청됨');}catch(e){notice('이 환경에서 파일 다운로드가 제한되어 있습니다.')}
+}
+$('search').oninput=renderFields;
+$('lang').onchange=()=>{states.forEach(st=>st.manual=null);renderFields();generate();notice('선택 키워드 표시 언어가 변경되었습니다. 직접 입력 및 예시는 번역하지 않습니다.')};
+$('extra').oninput=()=>{s().extra=$('extra').value;refresh()};
+$('output').oninput=()=>{s().manual=$('output').value;length();notice('직접 수정됨 · 키워드 변경 시 다시 자동 구성됩니다.')};
+root.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;
+ switch(b.dataset.action){
+ case 'reset':states[active]={selected:new Set(),custom:{},extra:'',base:'',manual:null};switchTo(active);break;
+ case 'example':s().selected.clear();s().custom={};s().extra='';s().base=d().examples[Number($('example').value)][1];s().manual=null;$('extra').value='';renderFields();generate();notice('예시를 불러왔습니다. 추가 키워드를 선택하거나 결과를 수정하세요.');break;
+ case 'copy':await copy();break;
+ case 'txt':if($('output').value.trim())save('ground_weapons_prompt.txt',$('output').value,'text/plain;charset=utf-8');else notice('먼저 프롬프트를 구성해주세요.');break;
+ case 'chatgpt':if($('output').value.trim()){window.open('https://chatgpt.com/','_blank','noopener,noreferrer');await copy();}else notice('먼저 프롬프트를 구성해주세요.');break;
+ case 'export':
+ if(!scriptSource){notice('현재 미리보기에서는 HTML 내보내기가 제한되어 있습니다.');break}
+ save('ground_weapons_prompt_builder.html','<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지상군 무기체계 프롬프트 빌더</title><style>body{margin:0;padding:20px;background:#101611}</style></head><body>'+sourceMarkup+'<script id="gwp-code">'+scriptSource+'<'+'/script></body></html>','text/html;charset=utf-8');break;
+ }
+});
+switchTo(0);
+})();
+</script></body></html>
